@@ -1,0 +1,121 @@
+/* ========== Shared ========== */
+.toast-wrapper {
+  color: #fff;
+  font-weight: 500;
+  z-index: 9999;
+  border-radius: 6px;
+  transition: all 0.3s ease;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+}
+
+/* ===== Type Colors ===== */
+.toast-success {
+  background-color: #198754;
+}
+.toast-error {
+  background-color: #dc3545;
+}
+.toast-warning {
+  background-color: #ffc107;
+  color: #333;
+}
+
+/* ========== Boxed Variant ========== */
+.toast-box {
+  position: fixed;
+  top: 20px;
+  left: 50%;
+  transform: translateX(-50%);
+  padding: 14px 24px;
+  min-width: 260px;
+  text-align: center;
+}
+
+/* ========== Slide From Top ========== */
+.toast-slide {
+  position: fixed;
+  top: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  padding: 14px 24px;
+  animation: slide-down 0.4s ease;
+}
+
+@keyframes slide-down {
+  0% {
+    top: -60px;
+    opacity: 0;
+  }
+  100% {
+    top: 20px;
+    opacity: 1;
+  }
+}
+
+/* ========== Top Bar ========== */
+.toast-bar {
+  position: fixed;
+  top: 20px;
+  right: 20px;
+  width: 300px;
+  padding: 14px 18px;
+}
+
+.toast-progress {
+  height: 4px;
+  background-color: rgba(255, 255, 255, 0.7);
+  border-radius: 2px;
+  transition: width 0.3s linear;
+}
+
+/* fade */
+
+.toast-fade {
+  position: fixed;
+  top: 40%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  padding: 14px 24px;
+  opacity: 0;
+  animation: fade-in-out 3s forwards;
+}
+
+@keyframes fade-in-out {
+  0% {
+    opacity: 0;
+    transform: translate(-50%, -60%);
+  }
+  20% {
+    opacity: 1;
+    transform: translate(-50%, -50%);
+  }
+  80% {
+    opacity: 1;
+    transform: translate(-50%, -50%);
+  }
+  100% {
+    opacity: 0;
+    transform: translate(-50%, -40%);
+  }
+}
+
+/* bottom right */
+.toast-bottom {
+  position: fixed;
+  bottom: 30px;
+  right: 30px;
+  padding: 14px 24px;
+  min-width: 240px;
+  animation: float-up 0.3s ease;
+}
+
+@keyframes float-up {
+  0% {
+    transform: translateY(30px);
+    opacity: 0;
+  }
+  100% {
+    transform: translateY(0px);
+    opacity: 1;
+  }
+}

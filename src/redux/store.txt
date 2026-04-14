@@ -1,0 +1,76 @@
+---------------------------------------------------------------------------------------------------------------------------------------------
+For Store.js file :-
+---------------------------------------------------------------------------------------------------------------------------------------------
+
+createStore :- Creates a Redux store that holds the complete state tree of your app. There should only be a single store in your app.
+
+---------------------------------------------------------------------------------------------------------------------------------------------
+applyMiddleware :- 
+---------------------------------------------------------------------------------------------------------------------------------------------
+Middleware is the suggested way to extend Redux with custom functionality. 
+Middleware lets you wrap the store's dispatch method for fun and profit. 
+The key feature of middleware is that it is composable. 
+Multiple middleware can be combined together, where each middleware requires no knowledge of what comes before or after it in the chain.
+
+---------------------------------------------------------------------------------------------------------------------------------------------
+bindActionCreators(actionCreators, dispatch) :-
+---------------------------------------------------------------------------------------------------------------------------------------------
+Turns an object whose values are action creators, into an object with the same keys, but with every action creator 
+wrapped into a dispatch call so they may be invoked directly.
+
+Normally you should just call dispatch directly on your Store instance.
+
+If you use Redux with React, react-redux will provide you with the dispatch function so you can call it directly, too.
+
+The only use case for bindActionCreators is when you want to pass some action creators down 
+to a component that isn't aware of Redux, and you don't want to pass dispatch or the Redux store to it.
+
+---------------------------------------------------------------------------------------------------------------------------------------------
+compose(...functions) :-
+---------------------------------------------------------------------------------------------------------------------------------------------
+Composes functions from right to left.
+
+This is a functional programming utility, and is included in Redux as a convenience. You might want to use it to apply several store enhancers in a row.
+
+---------------------------------------------------------------------------------------------------------------------------------------------
+combineReducers :-
+---------------------------------------------------------------------------------------------------------------------------------------------
+As your app grows more complex, you'll want to split your reducing function into separate functions, each managing independent parts of the state.
+
+The combineReducers helper function turns an object whose values are different reducing functions into a single reducing function you can pass to createStore.
+
+The resulting reducer calls every child reducer, and gathers their results into a single state object. 
+The state produced by combineReducers() namespaces the states of each reducer under their keys as passed to combineReducers()
+
+combineReducers -You can control state key names by using different keys for the reducers in the passed object.
+
+---------------------------------------------------------------------------------------------------------------------------------------------
+Store Methods :-
+---------------------------------------------------------------------------------------------------------------------------------------------
+getState()
+dispatch(action)
+subscribe(listener)
+replaceReducer(nextReducer)
+
+getState() :-
+---------------------------------------------------------------------------------------------------------------------------------------------
+-Returns the current state tree of your application. It is equal to the last value returned by the store's reducer.
+
+dispatch(action) :-
+---------------------------------------------------------------------------------------------------------------------------------------------
+-Dispatches an action. This is the only way to trigger a state change.
+-The store's reducing function will be called with the current getState() result and the given action synchronously. 
+-Its return value will be considered the next state. It will be returned from getState() from now on, and the change listeners will immediately be notified.
+
+subscribe(listener) :-
+---------------------------------------------------------------------------------------------------------------------------------------------
+-Adds a change listener. 
+-It will be called any time an action is dispatched, and some part of the state tree may potentially have changed. 
+-You may then call getState() to read the current state tree inside the callback.
+
+replaceReducer(nextReducer) :-
+---------------------------------------------------------------------------------------------------------------------------------------------
+-Replaces the reducer currently used by the store to calculate the state.
+-It is an advanced API. You might need this if your app implements code splitting, and you want to load some of the reducers dynamically. 
+-You might also need this if you implement a hot reloading mechanism for Redux.
+
