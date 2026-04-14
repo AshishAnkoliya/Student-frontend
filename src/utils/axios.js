@@ -1,7 +1,7 @@
 import axios from "axios";
 
 const API = axios.create({
-  baseURL: "https://student-backend-omega.vercel.app/api",
+  baseURL: "https://student-backend-omega.vercel.app",
 });
 
 API.interceptors.request.use((config) => {
@@ -10,11 +10,11 @@ API.interceptors.request.use((config) => {
   return config;
 });
 
-export const axiosGet = ({ url, params = {} }) => axios.get(url, { params });
-export const axiosPost = ({ url, payload }) => axios.post(url, payload);
-export const axiosPut = ({ url, payload }) => axios.put(url, payload);
-export const axiosDelete = ({ url }) => axios.delete(url);
-export const axiosPatch = ({ url, payload }) => axios.patch(url, payload);
+export const axiosGet = ({ url, params = {} }) => API.get(url, { params });
+export const axiosPost = ({ url, payload }) => API.post(url, payload);
+export const axiosPut = ({ url, payload }) => API.put(url, payload);
+export const axiosDelete = ({ url }) => API.delete(url);
+export const axiosPatch = ({ url, payload }) => API.patch(url, payload);
 
 // utils/axios.js or a separate file
 export const axiosGetWithAuth = async ({ url }) => {
