@@ -15,7 +15,7 @@ export const fetchAppointments = () => async (dispatch) => {
   dispatch({ type: FETCH_APPOINTMENTS_REQUEST }); //sets loading = true
 
   try {
-    const res = await axios.get("http://localhost:5050/api/appointments"); // your backend URL Sends GET request via Axios
+    const res = await axios.get("https://student-backend-omega.vercel.app/api/appointments"); // your backend URL Sends GET request via Axios
 
     dispatch({ type: FETCH_APPOINTMENTS_SUCCESS, payload: res.data });  //On success, send fetched data (res.data) to Redux store.
   } catch (error) {
@@ -28,7 +28,7 @@ export const fetchAppointments = () => async (dispatch) => {
 export const updateAppointmentStatus = (id, newStatus) => async (dispatch) => {
   dispatch({ type: UPDATE_APPOINTMENT_REQUEST });
   try {
-    const res = await axios.put(`http://localhost:5050/api/appointments/${id}`, { status: newStatus });
+    const res = await axios.put(`https://student-backend-omega.vercel.app/api/appointments/${id}`, { status: newStatus });
     // On success, the backend returns the updated appointment object.
     dispatch({ type: UPDATE_APPOINTMENT_SUCCESS, payload: res.data });
   } catch (error) {
